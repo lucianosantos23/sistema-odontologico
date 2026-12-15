@@ -1,0 +1,97 @@
+.card.agendamento {
+  max-width: 960px;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.colunas > * {
+  min-width: 0;
+}
+
+.campo-tipo,
+.campo-dentista {
+  margin-bottom: 20px;
+}
+
+.aviso-agenda {
+  margin: 8px 0;
+  color: var(--ink-soft);
+}
+
+.aviso-erro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.aviso-erro button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.resumo {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #d1d5db;
+}
+
+.resumo h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+}
+
+.dados dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.dados dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+}
+
+.campo-nome {
+  grid-column: 1 / -1;
+}
+
+.botoes {
+  display: flex;
+  gap: 12px;
+}
+
+.botoes button {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Janelas estreitas: coluna única (sem otimização para toque) */
+@media (max-width: 800px) {
+  .colunas,
+  .campos {
+    grid-template-columns: 1fr;
+  }
+
+  .botoes {
+    flex-direction: column;
+  }
+}

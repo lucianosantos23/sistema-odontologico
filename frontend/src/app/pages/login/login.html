@@ -1,0 +1,55 @@
+<main class="auth">
+  <aside class="auth-brand">
+    <div class="brand-lockup">
+      <span class="logo-mark" role="img" aria-label="LF"></span>
+      <span class="logo-word">Odontologia</span>
+    </div>
+  </aside>
+
+  <section class="auth-panel">
+    <div class="auth-mobile-logo">
+      <span class="logo-mark" role="img" aria-label="LF"></span>
+      <span class="logo-word">Odontologia</span>
+    </div>
+
+    <div class="auth-content">
+      <div>
+        <h1 class="auth-title">Entre para ver sua agenda.</h1>
+        <p class="auth-lead">Use o e-mail do seu cadastro.</p>
+      </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (errorMessage()) {
+        <div class="alert error-box" role="alert">{{ errorMessage() }}</div>
+      }
+      @if (infoMessage()) {
+        <div class="alert success-box" role="status">{{ infoMessage() }}</div>
+      }
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email"
+               [class.invalid]="invalid('email')" />
+        @if (invalid('email')) {
+          <span class="error">
+            {{ form.controls.email.hasError('required') ? 'Informe o e-mail.' : 'Informe um e-mail válido.' }}
+          </span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" type="password" formControlName="password" autocomplete="current-password"
+               [class.invalid]="invalid('password')" />
+        @if (invalid('password')) {
+          <span class="error">Informe a senha.</span>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loading()">{{ loading() ? 'Entrando...' : 'Entrar' }}</button>
+    </form>
+
+      <p class="alt">Não é cadastrado? <a [routerLink]="cadastroRoute">Cadastre-se</a></p>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,22 @@
+# Catálogo de procedimentos da clínica e o tempo de cada um.
+#
+# Como editar (sem mexer em código):
+#   - cada linha é  CÓDIGO: { nome: Nome exibido, minutos: duração }
+#   - a ordem das linhas é a ordem em que os procedimentos aparecem nas telas
+#   - para incluir outro procedimento, copie uma linha e troque código, nome e minutos
+#   - CÓDIGO: só letras maiúsculas (A-Z), números e "_", até 20 caracteres, sem repetir
+#   - minutos: inteiro positivo e múltiplo de app.agenda.passo-minutos (hoje 10)
+#   - AVALIACAO é obrigatória: é o único procedimento que o paciente pode agendar
+#   - não renomeie nem apague um código já usado em consultas antigas: elas continuam
+#     valendo, mas passam a mostrar o código no lugar do nome
+#   - mudar os minutos NÃO altera consultas já marcadas (elas guardam a duração da época)
+#
+# As alterações só valem depois de reiniciar o backend.
+app:
+  procedimentos:
+    AVALIACAO: { nome: Avaliação, minutos: 20 }
+    CANAL:     { nome: Canal,     minutos: 40 }
+    # PROVISÓRIOS: os três abaixo estão com 30 min (o tempo antigo da agenda). Ajuste!
+    LIMPEZA:   { nome: Limpeza,   minutos: 30 }   # AJUSTAR
+    EXTRACAO:  { nome: Extração,  minutos: 30 }   # AJUSTAR
+    OUTROS:    { nome: Outros,    minutos: 30 }   # AJUSTAR

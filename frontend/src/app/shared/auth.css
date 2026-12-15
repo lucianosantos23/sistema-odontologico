@@ -1,0 +1,263 @@
+/* Layout dividido compartilhado por login e cadastro. */
+:host {
+  display: block;
+}
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(340px, 42%) 1fr;
+  min-height: 100vh;
+}
+
+/* ---- painel da marca ---- */
+.auth-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: clamp(32px, 5vw, 72px);
+  overflow: hidden;
+  color: var(--paper);
+  background-color: var(--brand);
+}
+
+.auth-brand::before {
+  content: '';
+  position: absolute;
+  right: -28%;
+  bottom: -14%;
+  width: 120%;
+  aspect-ratio: 1;
+  background-color: var(--gold);
+  opacity: 0.22;
+  -webkit-mask: url('/logo.png') center / contain no-repeat;
+  mask: url('/logo.png') center / contain no-repeat;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.brand-lockup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-lockup .logo-mark {
+  width: clamp(84px, 9vw, 132px);
+}
+
+.brand-lockup .logo-word {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  color: var(--gold-soft);
+  transform: rotate(-3deg);
+}
+
+.brand-line {
+  position: relative;
+  max-width: 17ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+/* ---- painel do formulário ---- */
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 6vw, 96px);
+}
+
+.auth-mobile-logo {
+  display: none;
+}
+
+.auth-content {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+}
+
+.auth-lead {
+  margin: 12px 0 32px;
+  max-width: 38ch;
+  color: var(--ink-soft);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+form button[type='submit'] {
+  margin-top: 8px;
+}
+
+.alt {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--paper-deep);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.alt a {
+  font-weight: 600;
+}
+
+/* ---- tipo de cadastro: controle segmentado (radio group estilizado) ---- */
+.tipo-usuario {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tipo-usuario legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.segmentado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.opcao {
+  position: relative;
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.opcao + .opcao {
+  border-left: 1px solid var(--line);
+}
+
+/* O radio nativo continua no DOM (teclado e leitor de tela); só some visualmente */
+.opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcao span {
+  display: block;
+  padding: 11px 12px;
+  text-align: center;
+  background: var(--paper-light);
+  transition:
+    background-color var(--t-fast),
+    color var(--t-fast);
+}
+
+.opcao:hover span {
+  background: var(--paper);
+}
+
+.opcao:has(input:checked) span {
+  font-weight: 600;
+  color: var(--paper-light);
+  background: var(--brand);
+}
+
+.opcao:has(input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: -4px;
+  box-shadow: 0 0 0 3px rgb(168 132 51 / 35%);
+}
+
+/* Botão de texto dentro de uma mensagem de erro */
+.link-erro {
+  margin-left: 6px;
+  padding: 0;
+  font-size: inherit;
+  color: var(--brand);
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+}
+
+.link-erro:hover:not(:disabled) {
+  color: var(--brand-hover);
+  background: transparent;
+}
+
+/* ---- entrada: um único movimento escalonado ---- */
+.auth-content > * {
+  animation: entra 600ms var(--ease) backwards;
+}
+
+.auth-content > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.auth-content > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.auth-content > :nth-child(4) {
+  animation-delay: 210ms;
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---- coluna única ---- */
+@media (max-width: 860px) {
+  .auth {
+    display: block;
+  }
+
+  .auth-brand {
+    display: none;
+  }
+
+  .auth-panel {
+    min-height: 100vh;
+    justify-content: flex-start;
+    gap: 40px;
+    padding: 28px 24px 48px;
+  }
+
+  .auth-mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--brand);
+  }
+
+  .auth-mobile-logo .logo-mark {
+    width: 52px;
+  }
+
+  .auth-mobile-logo .logo-word {
+    font-size: 1.9rem;
+    transform: rotate(-3deg);
+  }
+}

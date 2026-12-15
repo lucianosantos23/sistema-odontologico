@@ -1,0 +1,95 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code / outros editores ###
+.vscode/
+.history/
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+### Claude Code (configurações locais da máquina) ###
+.claude/settings.local.json
+
+### Segredos ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+### Supabase CLI (estado local) ###
+.supabase/
+supabase/.temp/
+supabase/.branches/
+
+### Dumps e backups de banco ###
+*.dump
+*.backup
+*.bak
+backups/
+dump*.sql
+backup*.sql
+
+### Logs ###
+*.log
+logs/
+
+### Node ###
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.npm/
+
+### Frontend: build e caches ###
+frontend/dist/
+frontend/.angular/
+coverage/
+
+### Python ###
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+### Temporários ###
+tmp/
+temp/
+*.tmp
+
+### SO ###
+.DS_Store
+Thumbs.db
+desktop.ini

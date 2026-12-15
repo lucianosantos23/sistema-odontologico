@@ -1,0 +1,402 @@
+.card.agenda {
+  --altura-passo: 26px;
+  max-width: 1100px;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cabecalho-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.navegacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dia-atual {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.semana-titulo {
+  font-size: clamp(1.05rem, 3.2vw, 1.4rem);
+}
+
+.ano {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+button.seta {
+  min-width: 44px;
+  padding: 8px 12px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.ferramentas {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ferramentas button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+/* ---- calendário e formulário em modal ---- */
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(38 32 26 / 45%);
+}
+
+.popover {
+  width: 100%;
+  max-width: 380px;
+  max-height: 100%;
+  overflow: auto;
+  padding: 20px;
+  background: var(--paper-light);
+  border: 1px solid var(--paper-deep);
+  border-top: 3px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.popover .fechar {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.titulo-adicao {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.quando {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+}
+
+.contador {
+  margin: 2px 0 0;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.contador.excedido {
+  color: var(--error);
+}
+
+.acoes-adicao {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ---- blocos de consulta e botão "+" ---- */
+.paciente,
+.procedimento,
+.intervalo-bloco {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.procedimento {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.intervalo-bloco,
+.obs {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+button.mais {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: #2f7a4a;
+  border: 1px solid #2f7a4a;
+  border-radius: 50%;
+}
+
+button.mais:hover {
+  background: #266340;
+}
+
+button.mais:focus-visible,
+button.chip-mais:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---- grade por tempo (telas largas) ---- */
+.grade {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.grade th,
+.grade td {
+  padding: 0;
+  border: 1px solid var(--paper-deep);
+  text-align: left;
+  vertical-align: top;
+}
+
+.grade tbody tr {
+  height: var(--altura-passo);
+}
+
+.grade .canto,
+.grade th.hora {
+  width: 3.6rem;
+}
+
+.grade th.hora {
+  padding: 0 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  background: var(--paper-light);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.cabeca-dia {
+  padding: 8px;
+  font-weight: 700;
+  background: var(--paper);
+}
+
+.cabeca-dia.hoje,
+.secao-dia.hoje h3 {
+  box-shadow: inset 0 -3px 0 var(--brand);
+}
+
+.cabeca-dia.destacado,
+.celula.destacado,
+.secao-dia.destacado {
+  background: var(--success-bg);
+}
+
+.tag-fechado {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.celula.livre {
+  padding: 1px 3px;
+  border-bottom-style: dotted;
+}
+
+.celula.ocupado {
+  background: var(--paper);
+  border-left: 3px solid var(--gold);
+}
+
+.celula.ocupado.destacado {
+  background: var(--success-bg);
+}
+
+.bloco {
+  box-sizing: border-box;
+  height: calc(var(--span) * var(--altura-passo) - 1px);
+  padding: 2px 6px;
+  overflow: hidden;
+}
+
+.celula.intervalo,
+.celula.fora,
+.celula.fechado {
+  background: repeating-linear-gradient(135deg, transparent 0 8px, var(--paper-deep) 8px 9px);
+}
+
+.rotulo-fora {
+  display: block;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.empilhado {
+  display: none;
+}
+
+/* ---- lista por dia (telas estreitas) ---- */
+.secao-dia {
+  margin-bottom: 20px;
+}
+
+.secao-dia h3 {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  font-size: 1.05rem;
+}
+
+.entradas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--paper-deep);
+}
+
+.entradas > li {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--paper-deep);
+}
+
+.entrada-bloco {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr;
+  gap: 0 8px;
+  background: var(--paper);
+  border-left: 3px solid var(--gold);
+}
+
+.entrada-bloco .hora {
+  grid-row: span 3;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button.chip-mais {
+  min-width: 72px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: #2f7a4a;
+  border: 1px solid #2f7a4a;
+  border-radius: 20px;
+}
+
+.intervalo {
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: repeating-linear-gradient(135deg, transparent 0 8px, var(--paper-deep) 8px 9px);
+}
+
+.intervalo span {
+  padding: 2px 10px;
+  background: var(--paper-light);
+}
+
+.aviso {
+  margin: 28px 0;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.aviso.discreto {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+}
+
+.aviso-erro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.aviso-erro button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+/* ---- esqueleto de carregamento ---- */
+.esqueleto-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--paper-deep);
+}
+
+.esqueleto {
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--paper-deep);
+}
+
+.barra {
+  display: block;
+  height: 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--paper) 25%, var(--paper-deep) 50%, var(--paper) 75%);
+  background-size: 200% 100%;
+  animation: brilho 1.2s linear infinite;
+}
+
+@keyframes brilho {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .grade {
+    display: none;
+  }
+
+  .empilhado {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra {
+    animation: none;
+  }
+}

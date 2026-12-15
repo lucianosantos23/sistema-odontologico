@@ -1,0 +1,67 @@
+<main class="card wide">
+  <h1>Convidar dentista</h1>
+  <p class="intro">
+    Gere um link de uso único para outro dentista entrar no seu consultório. Quem abrir o link cria o cadastro
+    já vinculado a ele.
+  </p>
+
+  @if (erro()) {
+    <div class="alert error-box aviso-erro" role="alert">
+      <span>{{ erro() }}</span>
+      <button type="button" class="secondary" (click)="carregar()">Tentar novamente</button>
+    </div>
+  }
+
+  <button type="button" class="gerar" [disabled]="gerando()" (click)="gerar()">
+    {{ gerando() ? 'Gerando...' : 'Gerar link de convite' }}
+  </button>
+
+  @if (linkNovo(); as link) {
+    <section class="novo" aria-label="Link gerado">
+      <label for="link-convite">Link do convite</label>
+      <div class="linha-link">
+        <input #campo id="link-convite" type="text" readonly [value]="link" (focus)="campo.select()" />
+        <button type="button" (click)="copiar(campo)">Copiar</button>
+      </div>
+      <p class="status" role="status">
+        @if (copiado() === true) { Link copiado! }
+        @else if (copiado() === false) { Não foi possível copiar sozinho: o link está selecionado, use Ctrl+C. }
+        @else { Válido até {{ expiraNovo() | date: "dd/MM/yyyy 'às' HH:mm" }}. }
+      </p>
+      <p class="aviso">Guarde este link agora: por segurança, ele não será mostrado de novo.</p>
+    </section>
+  }
+
+  <h2>Convites do consultório</h2>
+  @if (carregando()) {
+    <p class="vazio">Carregando...</p>
+  } @else if (convites().length === 0 && !erro()) {
+    <p class="vazio">Nenhum convite gerado ainda.</p>
+  } @else {
+    <ul class="lista">
+      @for (c of convites(); track c.id) {
+        <li class="item" [class.inativo]="c.status !== 'ATIVO'">
+          <div class="item-topo">
+            <strong>{{ c.criadoEm | date: "dd/MM/yyyy 'às' HH:mm" }}</strong>
+            <span class="etiqueta" [attr.data-status]="c.status">{{ rotulo(c.status) }}</span>
+          </div>
+          <p class="obs">Gerado por {{ c.criadoPor }} · vale até {{ c.expiraEm | date: "dd/MM/yyyy 'às' HH:mm" }}</p>
+
+          @if (c.status !== 'USADO') {
+            <div class="item-acoes">
+              @if (confirmandoId() === c.id) {
+                <span>Excluir este convite?</span>
+                <button type="button" class="danger" [disabled]="excluindo()" (click)="excluir(c.id)">Sim, excluir</button>
+                <button type="button" class="secondary" [disabled]="excluindo()" (click)="desistir()">Não</button>
+              } @else {
+                <button type="button" class="secondary" (click)="pedirExclusao(c.id)">Excluir</button>
+              }
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  }
+
+  <button type="button" class="secondary voltar" (click)="voltar()">Voltar</button>
+</main>

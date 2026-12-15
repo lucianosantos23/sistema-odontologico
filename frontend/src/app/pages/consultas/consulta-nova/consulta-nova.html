@@ -1,0 +1,137 @@
+<main class="card agendamento">
+  <h1>Agendar consulta</h1>
+
+  @if (!user()) {
+    @if (erroUsuario()) {
+      <div class="alert error-box aviso-erro" role="alert">
+        <span>{{ erroUsuario() }}</span>
+        <button type="button" class="secondary" (click)="carregarUsuario()">Tentar novamente</button>
+      </div>
+    } @else {
+      <p class="vazio" aria-busy="true">Carregando...</p>
+    }
+  } @else {
+
+  <div class="field campo-tipo">
+    <label for="tipo">Tipo de consulta</label>
+    <select id="tipo" [formControl]="form.controls.tipo" (change)="escolherTipo($any($event.target).value)">
+      @for (t of tipos(); track t.codigo) {
+        <option [value]="t.codigo">{{ t.nome }} · {{ t.minutos }} min</option>
+      } @empty {
+        <option value="AVALIACAO">Avaliação</option>
+      }
+    </select>
+    @if (errosServidor()['tipo']) { <span class="error">{{ errosServidor()['tipo'] }}</span> }
+  </div>
+
+  @if (!ehDentista()) {
+    <div class="field campo-dentista">
+      <label for="dentista">Dentista</label>
+      @if (erroDentistas()) {
+        <div class="alert error-box aviso-erro" role="alert">
+          <span>{{ erroDentistas() }}</span>
+          <button type="button" class="secondary" (click)="carregarDentistas()">Tentar novamente</button>
+        </div>
+      } @else if (carregandoDentistas()) {
+        <p class="aviso-agenda" aria-busy="true">Carregando dentistas...</p>
+      } @else if (dentistas().length === 0) {
+        <p class="aviso-agenda">Seu consultório ainda não tem dentistas para agendar.</p>
+      } @else {
+        <select id="dentista" [value]="dentistaId() ?? ''"
+                (change)="escolherDentista($any($event.target).value ? +$any($event.target).value : null)">
+          @if (dentistas().length > 1) { <option value="">Selecione o dentista...</option> }
+          @for (d of dentistas(); track d.id) {
+            <option [value]="d.id" [selected]="d.id === dentistaId()">{{ d.nome }}</option>
+          }
+        </select>
+      }
+    </div>
+  }
+
+  @if (!agendaPronta()) {
+    @if (dentistas().length > 1) {
+      <p class="aviso-agenda">Escolha o dentista para ver os dias e horários.</p>
+    }
+  } @else {
+
+  @if (erroMes()) {
+    <div class="alert error-box aviso-erro" role="alert">
+      <span>{{ erroMes() }}</span>
+      <button type="button" class="secondary" (click)="recarregarMes()">Tentar novamente</button>
+    </div>
+  }
+
+  <div class="colunas">
+    <app-calendario
+      [mes]="mes()"
+      (mesChange)="aoMudarMes($event)"
+      [dias]="diasDoMes()"
+      [carregando]="carregandoMes()"
+      [selecionada]="dia()"
+      (selecionar)="selecionarDia($event)" />
+
+    <app-seletor-horarios
+      [data]="dia()"
+      [horarios]="horarios()"
+      [carregando]="carregandoHorarios()"
+      [erro]="erroHorarios()"
+      [selecionado]="horario()"
+      [temAnterior]="temAnterior()"
+      [temProximo]="temProximo()"
+      (selecionar)="selecionarHorario($event)"
+      (anterior)="irParaDiaLivre(-1)"
+      (proximo)="irParaDiaLivre(1)"
+      (tentarNovamente)="recarregarHorarios()" />
+  </div>
+  }
+
+  <section class="resumo" aria-label="Resumo do agendamento">
+    <h2>Resumo</h2>
+
+    @if (erroAgendamento()) {
+      <div class="alert error-box" role="alert">{{ erroAgendamento() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="confirmar()" novalidate>
+      <dl class="dados">
+        <div>
+          <dt>Dia</dt>
+          <dd>{{ diaPorExtenso() ?? '—' }}</dd>
+        </div>
+        <div>
+          <dt>Horário</dt>
+          <dd>{{ intervalo() ?? '—' }}</dd>
+        </div>
+        <div>
+          <dt>Duração</dt>
+          <dd>{{ duracao() ? duracao() + ' min' : '—' }}</dd>
+        </div>
+      </dl>
+
+      <div class="campos">
+        @if (ehDentista()) {
+          <div class="field campo-nome">
+            <label for="nomePaciente">Nome do paciente</label>
+            <input id="nomePaciente" type="text" maxlength="150" formControlName="nomePaciente"
+                   autocomplete="off" [class.invalid]="!!erroNomePaciente()"
+                   [attr.aria-invalid]="!!erroNomePaciente()" />
+            @if (erroNomePaciente()) { <span class="error">{{ erroNomePaciente() }}</span> }
+          </div>
+        }
+
+        <div class="field">
+          <label for="observacoes">Observações (opcional)</label>
+          <textarea id="observacoes" rows="2" maxlength="500" formControlName="observacoes"></textarea>
+        </div>
+      </div>
+
+      <div class="botoes">
+        <button type="submit" [disabled]="!podeConfirmar()">
+          {{ enviando() ? 'Agendando...' : 'Confirmar agendamento' }}
+        </button>
+        <button type="button" class="secondary" (click)="voltar()">Cancelar</button>
+      </div>
+    </form>
+  </section>
+  }
+</main>

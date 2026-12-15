@@ -1,0 +1,227 @@
+<main class="card wide agenda">
+  <h1>Agenda</h1>
+
+  <header class="cabecalho-dia">
+    <div class="navegacao">
+      <button type="button" class="secondary seta" aria-label="Semana anterior" title="Semana anterior"
+              (click)="mudarSemana(-1)">‹</button>
+      <div class="dia-atual" aria-live="polite">
+        <h2 class="semana-titulo">{{ rotulo() }}</h2>
+        @if (ehSemanaAtual()) {
+          <span class="ano">semana atual</span>
+        }
+      </div>
+      <button type="button" class="secondary seta" aria-label="Próxima semana" title="Próxima semana"
+              (click)="mudarSemana(1)">›</button>
+    </div>
+
+    <div class="ferramentas">
+      <button type="button" class="secondary" [attr.aria-expanded]="calendarioAberto()"
+              aria-haspopup="dialog" (click)="abrirCalendario()">Escolher data</button>
+      <button type="button" class="secondary" [disabled]="ehSemanaAtual()" (click)="irParaHoje()">Hoje</button>
+    </div>
+  </header>
+
+  @if (calendarioAberto()) {
+    <div class="fundo" (click)="fecharCalendario()" role="presentation">
+      <div class="popover" role="dialog" aria-modal="true" aria-label="Escolher data"
+           (click)="$event.stopPropagation()">
+        <app-calendario
+          [(mes)]="mesCalendario"
+          [restringir]="false"
+          [selecionada]="diaDestacado() ?? semanaRef()"
+          (selecionar)="escolherData($event)" />
+        <button type="button" class="secondary fechar" (click)="fecharCalendario()">Fechar</button>
+      </div>
+    </div>
+  }
+
+  @if (adicao()) {
+    <div class="fundo" (click)="fecharAdicao(true)" role="presentation">
+      <form class="popover" role="dialog" aria-modal="true" aria-labelledby="titulo-adicao" novalidate
+            (click)="$event.stopPropagation()" (submit)="$event.preventDefault(); confirmarAdicao()">
+        <h2 id="titulo-adicao" class="titulo-adicao">Adicionar paciente</h2>
+        <p class="quando">{{ rotuloAdicao() }}</p>
+
+        <label for="nome-paciente">Nome do paciente</label>
+        <input #campoNome id="nome-paciente" type="text" autocomplete="off"
+               [attr.aria-invalid]="errosCampo()['nomePaciente'] ? 'true' : null"
+               [attr.aria-describedby]="errosCampo()['nomePaciente'] ? 'erro-nome' : null"
+               [value]="nome()" (input)="digitarNome($any($event.target).value)" />
+        @if (errosCampo()['nomePaciente']) {
+          <p id="erro-nome" class="error" role="alert">{{ errosCampo()['nomePaciente'] }}</p>
+        }
+
+        <label for="tipo-consulta">Tipo de consulta</label>
+        <select id="tipo-consulta" [attr.aria-invalid]="errosCampo()['tipo'] ? 'true' : null"
+                [attr.aria-describedby]="errosCampo()['tipo'] ? 'erro-tipo' : null"
+                (change)="escolherTipo($any($event.target).value)">
+          @for (p of procedimentos.lista(); track p.codigo) {
+            <option [value]="p.codigo" [selected]="p.codigo === tipo()" [disabled]="p.minutos > minutosLivres()">
+              {{ p.nome }} · {{ p.minutos }} min@if (p.minutos > minutosLivres()) { — cabe até {{ minutosLivres() }} min }
+            </option>
+          }
+        </select>
+        @if (errosCampo()['tipo']) {
+          <p id="erro-tipo" class="error" role="alert">{{ errosCampo()['tipo'] }}</p>
+        }
+
+        <label for="obs-consulta">Observações (opcional)</label>
+        <textarea id="obs-consulta" rows="2" [attr.aria-invalid]="errosCampo()['observacoes'] ? 'true' : null"
+                  [value]="observacoes()" (input)="digitarObservacoes($any($event.target).value)"></textarea>
+        <p class="contador" [class.excedido]="observacoes().length > OBSERVACOES_MAX">
+          {{ observacoes().length }}/{{ OBSERVACOES_MAX }}
+        </p>
+        @if (errosCampo()['observacoes']) {
+          <p class="error" role="alert">{{ errosCampo()['observacoes'] }}</p>
+        }
+
+        @if (erroForm()) {
+          <div class="alert error-box" role="alert">{{ erroForm() }}</div>
+        }
+
+        <div class="acoes-adicao">
+          <button type="button" class="secondary" (click)="fecharAdicao(true)">Cancelar</button>
+          <button type="submit" [disabled]="enviando() || !horarioDisponivel() || !procedimentos.carregado()">
+            {{ enviando() ? 'Adicionando…' : 'Adicionar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (sucesso()) {
+    <div class="alert success-box" role="status">{{ sucesso() }}</div>
+  }
+
+  @if (erro()) {
+    <div class="alert error-box aviso-erro" role="alert">
+      <span>{{ erro() }}</span>
+      <button type="button" class="secondary" (click)="recarregar()">Tentar novamente</button>
+    </div>
+  } @else if (carregando()) {
+    <ol class="esqueleto-lista" aria-busy="true" aria-label="Carregando a agenda">
+      @for (i of esqueleto; track i) {
+        <li class="esqueleto"><span class="barra"></span></li>
+      }
+    </ol>
+  } @else if (agenda()) {
+    @if (semanaFechada()) {
+      <p class="aviso">A clínica não abre nesta semana (sem expediente ou feriado).</p>
+    } @else {
+      @if (semConsultas()) {
+        <p class="aviso discreto">Nenhuma consulta marcada nesta semana.</p>
+      }
+
+      <!-- Telas largas: uma coluna por dia útil, uma linha por passo de tempo; a consulta ocupa a sua duração -->
+      <table class="grade">
+        <caption class="so-leitor">Agenda da semana, {{ rotulo() }}</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="canto"><span class="so-leitor">Horário</span></th>
+            @for (d of dias(); track d.data) {
+              <th scope="col" class="cabeca-dia" [class.hoje]="d.data === hoje"
+                  [class.destacado]="d.data === diaDestacado()" [class.fechado]="d.fechado"
+                  [attr.aria-current]="d.data === hoje ? 'date' : null">
+                {{ rotuloColuna(d.data) }}
+                @if (d.fechado) {
+                  <span class="tag-fechado">Fechado</span>
+                }
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (linha of grade(); track $index) {
+            <tr>
+              <th scope="row" class="hora">
+                @if (linha.rotulo) {
+                  {{ linha.rotulo }}
+                } @else {
+                  <span class="so-leitor">{{ 'linha ' + $index }}</span>
+                }
+              </th>
+              @for (seg of linha.celulas; track seg.dia) {
+                <td [attr.rowspan]="seg.span > 1 ? seg.span : null" class="celula {{ seg.tipo }}"
+                    [class.destacado]="seg.dia === diaDestacado()">
+                  @switch (seg.tipo) {
+                    @case ('ocupado') {
+                      <div class="bloco" [style.--span]="seg.span" [attr.title]="tituloDoBloco(seg.item!)">
+                        <strong class="paciente">{{ seg.item!.nomePaciente }}</strong>
+                        <span class="procedimento">{{ procedimentos.nomeDe(seg.item!.tipo) }}</span>
+                        <span class="intervalo-bloco">{{ intervaloDe(seg.item!) }}</span>
+                      </div>
+                    }
+                    @case ('livre') {
+                      @if (seg.item!.agendavel === true) {
+                        <button type="button" class="mais" [attr.aria-label]="rotuloAdicionar(seg.dia, seg.item!.hora)"
+                                (click)="abrirAdicao(seg.dia, seg.item!.hora, $event)"><span aria-hidden="true">+</span></button>
+                      }
+                    }
+                    @case ('intervalo') {
+                      <span class="rotulo-fora">Intervalo</span>
+                    }
+                    @case ('fechado') {
+                      <span class="rotulo-fora">Fechado</span>
+                    }
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <!-- Telas estreitas: uma seção por dia, consultas em ordem e horários livres como chips -->
+      <div class="empilhado">
+        @for (secao of secoes(); track secao.dia.data) {
+          <section class="secao-dia" [class.hoje]="secao.dia.data === hoje"
+                   [class.destacado]="secao.dia.data === diaDestacado()">
+            <h3>
+              {{ rotuloColuna(secao.dia.data) }}
+              @if (secao.dia.fechado) {
+                <span class="tag-fechado">Fechado</span>
+              }
+            </h3>
+            @if (!secao.dia.fechado) {
+              <ul class="entradas" [attr.aria-label]="'Agenda de ' + rotuloColuna(secao.dia.data)">
+                @for (entrada of secao.entradas; track $index) {
+                  @switch (entrada.tipo) {
+                    @case ('intervalo') {
+                      <li class="intervalo" [attr.aria-label]="'Intervalo das ' + entrada.de + ' às ' + entrada.ate">
+                        <span aria-hidden="true">Intervalo</span>
+                      </li>
+                    }
+                    @case ('bloco') {
+                      <li class="entrada-bloco" [attr.title]="tituloDoBloco(entrada.item)">
+                        <time class="hora">{{ intervaloDe(entrada.item) }}</time>
+                        <strong class="paciente">{{ entrada.item.nomePaciente }}</strong>
+                        <span class="procedimento">{{ procedimentos.nomeDe(entrada.item.tipo) }}</span>
+                        @if (entrada.item.observacoes) {
+                          <span class="obs">{{ entrada.item.observacoes }}</span>
+                        }
+                      </li>
+                    }
+                    @case ('livres') {
+                      <li class="chips">
+                        @for (item of entrada.itens; track item.hora) {
+                          <button type="button" class="chip-mais"
+                                  [attr.aria-label]="rotuloAdicionar(secao.dia.data, item.hora)"
+                                  (click)="abrirAdicao(secao.dia.data, item.hora, $event)">
+                            <span aria-hidden="true">＋ {{ item.hora }}</span>
+                          </button>
+                        }
+                      </li>
+                    }
+                  }
+                }
+              </ul>
+            }
+          </section>
+        }
+      </div>
+    }
+  }
+
+  <button type="button" class="secondary voltar" (click)="voltar()">Voltar</button>
+</main>

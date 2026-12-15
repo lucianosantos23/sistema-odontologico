@@ -1,0 +1,51 @@
+<div class="cal">
+  <div class="topo">
+    <button type="button" class="nav" aria-label="Mês anterior" title="Mês anterior"
+            [disabled]="!podeVoltar()" (click)="mudarMes(-1)">‹</button>
+    <strong class="titulo" aria-live="polite">{{ titulo() }}</strong>
+    <button type="button" class="nav" aria-label="Próximo mês" title="Próximo mês"
+            (click)="mudarMes(1)">›</button>
+    <button type="button" class="hoje-btn" (click)="irParaHoje()">Hoje</button>
+  </div>
+
+  <div class="grade" role="grid" [attr.aria-label]="titulo()" (keydown)="teclado($event)">
+    <div class="semana cabecalho" role="row">
+      @for (s of diasDaSemana; track $index) {
+        <span role="columnheader" [attr.aria-label]="s.nome" [title]="s.nome">{{ s.abrev }}</span>
+      }
+    </div>
+
+    @for (semana of semanas(); track $index) {
+      <div class="semana" role="row">
+        @for (c of semana; track $index) {
+          <div role="gridcell">
+            @if (c) {
+              <button type="button" class="dia"
+                      [class.hoje]="c.data === hoje"
+                      [class.selecionado]="c.data === selecionada()"
+                      [class.indisponivel]="c.estado === 'indisponivel'"
+                      [class.carregando]="c.estado === 'carregando'"
+                      [attr.data-dia]="c.data"
+                      [attr.tabindex]="c.data === focavel() ? 0 : -1"
+                      [attr.aria-disabled]="c.estado !== 'livre'"
+                      [attr.aria-pressed]="c.data === selecionada()"
+                      [attr.aria-current]="c.data === hoje ? 'date' : null"
+                      [attr.aria-label]="rotulo(c)"
+                      [attr.title]="c.estado === 'indisponivel' ? 'Sem horários disponíveis' : null"
+                      (click)="clicar(c)">
+                <span class="numero">{{ c.numero }}</span>
+                @if (c.estado === 'indisponivel') {
+                  <span class="bolinha" aria-hidden="true"></span>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (restringir()) {
+  <p class="legenda"><span class="bolinha" aria-hidden="true"></span> sem horários disponíveis</p>
+  }
+</div>

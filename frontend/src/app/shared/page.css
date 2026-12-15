@@ -1,0 +1,98 @@
+/* Páginas autenticadas ainda em formato de painel (consultas). */
+:host {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(16px, 4vw, 56px);
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  align-self: flex-start;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--paper-light);
+  border: 1px solid var(--paper-deep);
+  border-top: 3px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card.wide {
+  max-width: 680px;
+}
+
+.card h1 {
+  margin-bottom: 24px;
+  font-size: 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.toolbar button {
+  flex: 1;
+}
+
+button.voltar {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--paper-deep);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+}
+
+.item-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item .obs {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.item-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.item-acoes button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.vazio {
+  margin: 24px 0;
+  color: var(--ink-soft);
+  text-align: center;
+}

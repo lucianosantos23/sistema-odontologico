@@ -1,0 +1,43 @@
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="logo-mark" role="img" aria-label="LF"></span>
+    <span class="logo-word">Odontologia</span>
+  </div>
+  <button type="button" class="secondary" (click)="logout()">Sair</button>
+</header>
+
+<main class="inicio">
+  <section class="saudacao">
+    @if (user(); as u) {
+      <h1><span class="ola">Olá,</span> {{ u.name }}!</h1>
+      <p>Que bom ter você aqui. Escolha por onde começar.</p>
+    } @else {
+      <p>Carregando...</p>
+    }
+  </section>
+
+  @if (user()) {
+  <ul class="acoes">
+    <li>
+      <button type="button" class="acao" (click)="irPara(novaConsultaRoute)">
+        <span class="acao-titulo">Adicionar consulta</span>
+        <span class="acao-sub">Escolha o dia e o horário que ficam bons para você.</span>
+      </button>
+    </li>
+    <li>
+      <button type="button" class="acao" (click)="irPara(consultasRoute())">
+        <span class="acao-titulo">Ver consultas agendadas</span>
+        <span class="acao-sub">{{ consultasSub() }}</span>
+      </button>
+    </li>
+    @if (isDentista()) {
+      <li>
+        <button type="button" class="acao" (click)="irPara(convitesRoute)">
+          <span class="acao-titulo">Convidar dentista</span>
+          <span class="acao-sub">Gere um link para outro dentista entrar no seu consultório.</span>
+        </button>
+      </li>
+    }
+  </ul>
+  }
+</main>

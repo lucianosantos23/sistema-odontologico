@@ -1,0 +1,51 @@
+<main class="card wide">
+  <h1>Minhas consultas</h1>
+
+  @if (errorMessage()) {
+    <div class="alert error-box" role="alert">{{ errorMessage() }}</div>
+  }
+  @if (successMessage()) {
+    <div class="alert success-box" role="status">{{ successMessage() }}</div>
+  }
+
+  @if (loading()) {
+    <p class="vazio">Carregando...</p>
+  } @else if (ordenadas().length === 0 && !errorMessage()) {
+    <p class="vazio">Você ainda não tem consultas agendadas</p>
+    <div class="actions">
+      <button type="button" (click)="adicionar()">Adicionar consulta</button>
+    </div>
+  } @else {
+    <ul class="lista">
+      @for (c of ordenadas(); track c.id) {
+        <li class="item">
+          <div class="item-topo">
+            <strong>{{ c.dataHora | date: "dd/MM/yyyy 'às' HH:mm" }}</strong>
+          </div>
+          <div>{{ tipoLabel(c.tipo) }}@if (c.dentistaNome) { · com {{ c.dentistaNome }} }</div>
+          @if (c.observacoes) {
+            <p class="obs">{{ c.observacoes }}</p>
+          }
+
+          <div class="item-acoes">
+            @if (confirmandoId() === c.id) {
+              <span>Cancelar esta consulta?</span>
+              <button type="button" class="danger" [disabled]="cancelando()" (click)="confirmarCancelamento(c.id)">
+                Sim, cancelar
+              </button>
+              <button type="button" class="secondary" [disabled]="cancelando()" (click)="desistir()">Não</button>
+            } @else {
+              <button type="button" class="secondary" (click)="pedirCancelamento(c.id)">Cancelar consulta</button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+
+    <div class="toolbar">
+      <button type="button" (click)="adicionar()">Adicionar consulta</button>
+    </div>
+  }
+
+  <button type="button" class="secondary voltar" (click)="voltar()">Voltar</button>
+</main>

@@ -1,0 +1,83 @@
+.intro {
+  margin: -8px 0 20px;
+  color: var(--ink-soft);
+}
+
+.gerar {
+  width: 100%;
+}
+
+.aviso-erro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.aviso-erro button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.novo {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--paper-deep);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+}
+
+.linha-link {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.linha-link input {
+  flex: 1;
+  min-width: 0;
+}
+
+.status {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.aviso {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+h2 {
+  margin: 28px 0 0;
+  font-size: 1.25rem;
+}
+
+.item.inativo {
+  opacity: 0.7;
+}
+
+.etiqueta {
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border-radius: var(--radius);
+}
+
+.etiqueta[data-status='ATIVO'] {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+@media (max-width: 480px) {
+  .linha-link {
+    flex-direction: column;
+  }
+}

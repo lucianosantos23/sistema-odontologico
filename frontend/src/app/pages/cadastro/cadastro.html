@@ -1,0 +1,132 @@
+<main class="auth">
+  <aside class="auth-brand">
+    <div class="brand-lockup">
+      <span class="logo-mark" role="img" aria-label="LF"></span>
+      <span class="logo-word">Odontologia</span>
+    </div>
+    <p class="brand-line">Seu sorriso merece um cuidado sem pressa.</p>
+  </aside>
+
+  <section class="auth-panel">
+    <div class="auth-mobile-logo">
+      <span class="logo-mark" role="img" aria-label="LF"></span>
+      <span class="logo-word">Odontologia</span>
+    </div>
+
+    <div class="auth-content">
+      <div>
+        <h1 class="auth-title">Vamos criar o seu acesso.</h1>
+        <p class="auth-lead">Leva menos de um minuto. Depois é só escolher o melhor horário.</p>
+      </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (errorMessage()) {
+        <div class="alert error-box" role="alert">{{ errorMessage() }}</div>
+      }
+      @if (successMessage()) {
+        <div class="alert success-box" role="status">{{ successMessage() }}</div>
+      }
+
+      @if (tokenConvite) {
+        @switch (conviteEstado()) {
+          @case ('ok') {
+            <div class="alert success-box convite" role="status">
+              Você foi convidado(a) para o consultório <strong>{{ convite()?.nomeConsultorio }}</strong>
+              em {{ convite()?.cidade }}. Cadastro como <strong>dentista</strong>.
+            </div>
+          }
+          @case ('invalido') {
+            <div class="alert error-box convite" role="alert">
+              Este convite é inválido ou expirou. Peça um novo link a quem convidou.
+              <a [routerLink]="cadastroRoute">Cadastro comum</a>
+            </div>
+          }
+          @case ('erro') {
+            <div class="alert error-box convite" role="alert">
+              Não foi possível verificar o convite.
+              <button type="button" class="link-erro" (click)="carregarConvite()">Tentar novamente</button>
+            </div>
+          }
+          @default {
+            <p class="convite-carregando" aria-busy="true">Verificando o convite...</p>
+          }
+        }
+      } @else {
+      <fieldset class="tipo-usuario">
+        <legend>Tipo de cadastro</legend>
+        <div class="segmentado">
+          @for (t of tiposUsuario; track t.value) {
+            <label class="opcao">
+              <input type="radio" name="tipoUsuario" formControlName="tipoUsuario" [value]="t.value" [attr.value]="t.value" />
+              <span>{{ t.label }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+      }
+
+      <div class="field">
+        <label for="name">Nome completo</label>
+        <input id="name" type="text" formControlName="name" autocomplete="name"
+               [class.invalid]="invalid('name')" />
+        @if (invalid('name')) { <span class="error">{{ message('name') }}</span> }
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email"
+               [class.invalid]="invalid('email')" />
+        @if (invalid('email')) { <span class="error">{{ message('email') }}</span> }
+      </div>
+
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" type="password" formControlName="password" autocomplete="new-password"
+               [class.invalid]="invalid('password')" />
+        @if (invalid('password')) { <span class="error">{{ message('password') }}</span> }
+      </div>
+
+      @if (!tokenConvite) {
+      <div class="field">
+        <label for="cidade">Cidade</label>
+        <select id="cidade" formControlName="cidade" [class.invalid]="invalid('cidade')">
+          <option value="">Selecione...</option>
+          @for (c of cidades(); track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+        @if (invalid('cidade')) { <span class="error">{{ message('cidade') }}</span> }
+        @if (erroCidades()) {
+          <span class="error" role="alert">
+            {{ erroCidades() }}
+            <button type="button" class="link-erro" (click)="carregarCidades()">Tentar novamente</button>
+          </span>
+        }
+      </div>
+
+      @if (ehDentista()) {
+        <div class="field">
+          <label for="nomeConsultorio">Nome do consultório</label>
+          <input id="nomeConsultorio" type="text" formControlName="nomeConsultorio" maxlength="150"
+                 autocomplete="organization" [class.invalid]="invalid('nomeConsultorio')" />
+          @if (invalid('nomeConsultorio')) { <span class="error">{{ message('nomeConsultorio') }}</span> }
+        </div>
+      } @else {
+        <div class="field">
+          <app-seletor-consultorio
+            [cidade]="cidadeAtual()"
+            [(selecionado)]="consultorio"
+            [invalido]="!!consultorioErro()" />
+          @if (consultorioErro()) { <span class="error">{{ consultorioErro() }}</span> }
+        </div>
+      }
+
+      }
+
+      <button type="submit" [disabled]="loading() || (tokenConvite && conviteEstado() !== 'ok')">{{ loading() ? 'Cadastrando...' : 'Cadastrar' }}</button>
+    </form>
+
+      <p class="alt">Já tem cadastro? <a [routerLink]="loginRoute">Entrar</a></p>
+    </div>
+  </section>
+</main>

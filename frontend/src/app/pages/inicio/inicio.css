@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(20px, 5vw, 64px);
+  color: var(--brand);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar .logo-mark {
+  width: 40px;
+}
+
+.topbar .logo-word {
+  font-size: 1.6rem;
+  transform: rotate(-3deg);
+}
+
+.topbar button {
+  padding: 8px 18px;
+  font-size: 0.92rem;
+}
+
+.inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(40px, 8vw, 112px) clamp(20px, 5vw, 64px);
+}
+
+.saudacao {
+  animation: entra 600ms var(--ease) backwards;
+}
+
+.saudacao h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.ola {
+  margin-right: 0.1em;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 1.15em;
+  color: var(--gold);
+}
+
+.saudacao p {
+  max-width: 34ch;
+  margin: 20px 0 0;
+  color: var(--ink-soft);
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  animation: entra 600ms 120ms var(--ease) backwards;
+}
+
+.acoes li {
+  border-bottom: 1px solid var(--line);
+}
+
+.acao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 24px 8px;
+  color: var(--ink);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.acao:hover:not(:disabled) {
+  color: var(--paper-light);
+  background: var(--brand);
+  padding-inline: 20px;
+}
+
+.acao:active:not(:disabled) {
+  background: var(--brand-dark);
+}
+
+.acao {
+  transition:
+    padding var(--t-fast),
+    background-color var(--t-fast),
+    color var(--t-fast);
+}
+
+.acao-titulo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.acao-sub {
+  font-size: 0.92rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 860px) {
+  .inicio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}

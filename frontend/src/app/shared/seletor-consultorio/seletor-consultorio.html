@@ -1,0 +1,71 @@
+<div class="seletor">
+  <label [for]="uid + '-busca'">Consultório</label>
+  <input
+    [id]="uid + '-busca'"
+    type="text"
+    role="combobox"
+    autocomplete="off"
+    placeholder="Digite o nome do consultório"
+    aria-autocomplete="list"
+    aria-expanded="true"
+    [attr.aria-controls]="uid + '-lista'"
+    [attr.aria-activedescendant]="ativo() >= 0 ? idOpcao(ativo()) : null"
+    [attr.aria-invalid]="invalido()"
+    [class.invalid]="invalido()"
+    [disabled]="!cidade()"
+    [value]="busca()"
+    (input)="aoDigitar($any($event.target).value)"
+    (keydown)="aoTeclar($event)" />
+
+  <ul
+    class="lista"
+    role="listbox"
+    aria-label="Consultórios encontrados"
+    tabindex="-1"
+    [id]="uid + '-lista'"
+    [class.invalid]="invalido()"
+    [attr.aria-busy]="carregando() || carregandoMais()"
+    (scroll)="aoRolar($event)">
+    @for (item of itens(); track item.id; let i = $index) {
+      <li
+        role="option"
+        [id]="idOpcao(i)"
+        [class.ativo]="i === ativo()"
+        [class.escolhido]="item.id === selecionado()?.id"
+        [attr.aria-selected]="item.id === selecionado()?.id"
+        (mousedown)="$event.preventDefault()"
+        (click)="selecionar(item)">
+        {{ item.nome }}
+      </li>
+    }
+    @if (carregando()) {
+      @for (n of [1, 2, 3]; track n) {
+        <li class="esqueleto" role="presentation"><span></span></li>
+      }
+    }
+    @if (carregandoMais()) {
+      <li class="mais" role="presentation">Carregando mais...</li>
+    }
+  </ul>
+
+  <div class="estado" role="status">
+    @if (!cidade()) {
+      <span>Escolha a cidade para buscar consultórios.</span>
+    } @else if (!carregando() && !erro() && itens().length === 0) {
+      <span>Nenhum consultório encontrado.</span>
+    }
+  </div>
+  @if (erro()) {
+    <div class="alert error-box erro-busca" role="alert">
+      <span>{{ erro() }}</span>
+      <button type="button" class="secondary" (click)="tentarNovamente()">Tentar novamente</button>
+    </div>
+  }
+
+  @if (selecionado(); as escolhido) {
+    <p class="selecionado">
+      Selecionado: <strong>{{ escolhido.nome }}</strong>
+      <button type="button" class="trocar" (click)="limpar()">Trocar</button>
+    </p>
+  }
+</div>

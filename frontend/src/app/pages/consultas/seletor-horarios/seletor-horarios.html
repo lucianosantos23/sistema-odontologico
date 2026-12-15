@@ -1,0 +1,34 @@
+<section class="horarios" aria-label="Horários do dia">
+  <h2 class="titulo" aria-live="polite">{{ titulo() }}</h2>
+
+  <div class="dias-nav">
+    <button type="button" class="nav" [disabled]="!data() || !temAnterior()" (click)="anterior.emit()"
+            aria-label="Dia anterior com horários disponíveis">‹ Dia anterior</button>
+    <button type="button" class="nav" [disabled]="!data() || !temProximo()" (click)="proximo.emit()"
+            aria-label="Próximo dia com horários disponíveis">Próximo dia ›</button>
+  </div>
+
+  @if (!data()) {
+    <p class="aviso">Selecione um dia</p>
+  } @else if (erro()) {
+    <div class="alert error-box" role="alert">
+      <span>{{ erro() }}</span>
+      <button type="button" class="nav" (click)="tentarNovamente.emit()">Tentar novamente</button>
+    </div>
+  } @else if (carregando()) {
+    <div class="grade" aria-busy="true" aria-label="Carregando horários">
+      @for (i of esqueleto; track i) {
+        <span class="chip esqueleto"></span>
+      }
+    </div>
+  } @else if (horarios().length === 0) {
+    <p class="aviso">Não há horários disponíveis neste dia.</p>
+  } @else {
+    <div class="grade" role="group" aria-label="Horários disponíveis">
+      @for (h of horarios(); track h) {
+        <button type="button" class="chip" [class.selecionado]="h === selecionado()"
+                [attr.aria-pressed]="h === selecionado()" (click)="selecionar.emit(h)">{{ h }}</button>
+      }
+    </div>
+  }
+</section>

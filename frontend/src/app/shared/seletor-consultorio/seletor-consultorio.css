@@ -1,0 +1,135 @@
+:host {
+  display: block;
+}
+
+.seletor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  max-height: 14rem;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.lista.invalid {
+  border-color: var(--error);
+}
+
+.lista:empty {
+  display: none;
+}
+
+li[role='option'] {
+  padding: 11px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--paper-deep);
+  overflow-wrap: anywhere;
+}
+
+li[role='option']:last-child {
+  border-bottom: 0;
+}
+
+li[role='option']:hover,
+li[role='option'].ativo {
+  background: var(--paper);
+}
+
+/* Foco do teclado: o foco real fica no campo, então o item ativo precisa de contorno próprio */
+li[role='option'].ativo {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+li[role='option'].escolhido {
+  font-weight: 600;
+  color: var(--paper-light);
+  background: var(--brand);
+}
+
+li[role='option'].escolhido.ativo {
+  outline-color: var(--gold);
+}
+
+.esqueleto {
+  padding: 11px 12px;
+}
+
+.esqueleto span {
+  display: block;
+  height: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--paper) 25%, var(--paper-deep) 50%, var(--paper) 75%);
+  background-size: 200% 100%;
+  animation: brilho 1.2s linear infinite;
+}
+
+@keyframes brilho {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.mais {
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.estado {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.estado:empty {
+  display: none;
+}
+
+.erro-busca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.erro-busca button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.selecionado {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.trocar {
+  margin-left: 8px;
+  padding: 2px 6px;
+  font-size: 0.85rem;
+  color: var(--brand);
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+}
+
+.trocar:hover:not(:disabled) {
+  color: var(--brand-hover);
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto span {
+    animation: none;
+  }
+}
